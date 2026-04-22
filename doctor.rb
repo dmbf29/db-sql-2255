@@ -15,9 +15,9 @@ class Doctor
   def self.all
     DB.results_as_hash = true
     results = DB.execute('SELECT * FROM doctors;')
-    results.map do |doctor_hash|
+    results.map! do |doctor_hash|
       # p doctor_hash
-      p Doctor.new(doctor_hash)
+      Doctor.new(doctor_hash)
     end
   end
 
@@ -29,8 +29,8 @@ class Doctor
 
 end
 
-# p Doctor.all
-p Doctor.find(5)
+p Doctor.all
+# p Doctor.find(5)
 
 # @doctor_repository.all -> Doctor.all
 # an array of doctor instances
